@@ -1,51 +1,52 @@
-[tool]
+[project]
+name = "ellmender-openapipy"
+version = "0.9.4"
+description = "Unofficial maintenance fork of Spotware's OpenApiPy (https://github.com/spotware/OpenApiPy)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Spotware", email = "connect@spotware.com" }]
+maintainers = [{ name = "Ellmender" }]
+classifiers = [
+    "Natural Language :: English",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "Twisted[tls]>=26.10.0,<27",
+    "pyOpenSSL>=26.5.1,<27",
+    # pyOpenSSL permits older cryptography releases with known advisories.
+    "cryptography>=50.0.0",
+    "protobuf>=5.29.6,<8",
+    "requests>=2.33.0,<3",
+    # Requests permits older urllib3 releases with known advisories.
+    "urllib3>=2.8.0,<3",
+    "inputimeout>=1.0.4,<2",
+]
+
+[project.urls]
+Repository = "https://github.com/ellmender/OpenApiPy"
+Issues = "https://github.com/ellmender/OpenApiPy/issues"
+Upstream = "https://github.com/spotware/OpenApiPy"
+"Upstream documentation" = "https://spotware.github.io/OpenApiPy/"
 
 [tool.poetry]
-name = "ctrader_open_api"
-version = "0.0.0"
-homepage = "https://github.com/spotware/openApiPy"
-description = "A Python package for interacting with cTrader Open API"
-authors = ["Spotware <connect@spotware.com>"]
-documentation = "https://spotware.github.io/OpenApiPy"
-readme = "README.md"
-license =  "MIT"
-classifiers=[
-    'License :: OSI Approved :: MIT License',
-    'Natural Language :: English',
-    'Programming Language :: Python :: 3.8',
-]
-include = [
-    "LICENSE"
-]
-
-[tool.poetry.dependencies]
-python = "^3.8"
-Twisted = "24.3.0"
-pyOpenSSL = "24.1.0"
-protobuf = "3.20.1"
-requests = "2.32.3"
-inputimeout = "1.0.4"
-
-[tool.poetry.dev-dependencies]
-Twisted = "24.3.0"
-pyOpenSSL = "24.1.0"
-protobuf = "3.20.1"
-requests = "2.32.3"
-inputimeout = "1.0.4"
+packages = [{ include = "ctrader_open_api" }]
 
 [tool.black]
-line-length=100
+line-length = 100
 
 [tool.pylint.reports]
-output-format="colorized"
-reports="y"
-include-ids="yes"
-msg-template="{msg_id}:{line:3d},{column}: {obj}: {msg}"
-
-[tool.pytest.ini_options]
-addopts = "--cov=ctrader_openApiPy --cov-branch --cov-report term-missing  -vv --color=yes --cov-fail-under 100"
-python_files = "tests.py test_*.py *_tests.py"
+output-format = "colorized"
+reports = "y"
+include-ids = "yes"
+msg-template = "{msg_id}:{line:3d},{column}: {obj}: {msg}"
 
 [build-system]
-requires = ["poetry-core>=1.0.8"]
+requires = ["poetry-core>=2.5,<3"]
 build-backend = "poetry.core.masonry.api"

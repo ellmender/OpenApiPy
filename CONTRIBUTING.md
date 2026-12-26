@@ -9,7 +9,7 @@ You can contribute in many ways:
 
 ### Report Bugs
 
-Report bugs at https://github.com/spotware/spotware_openApiPy/issues.
+Report bugs at https://github.com/ellmender/OpenApiPy/issues.
 
 If you are reporting a bug, please include:
 
@@ -30,12 +30,12 @@ and "help wanted" is open to whoever wants to implement it.
 ### Write Documentation
 
 OpenApiPy could always use more documentation, whether as part of the
-official OpenApiPy docs, in docstrings, or even on the web in blog posts,
+fork documentation, in docstrings, or even on the web in blog posts,
 articles, and such.
 
 ### Submit Feedback
 
-The best way to send feedback is to file an issue at https://github.com/spotware/spotware_openApiPy/issues.
+The best way to send feedback is to file an issue at https://github.com/ellmender/OpenApiPy/issues.
 
 If you are proposing a feature:
 
