@@ -1,5 +1,4 @@
----
-name: Code Quality Checks
+name: SDK tests
 
 on:
   push:
@@ -7,24 +6,35 @@ on:
   pull_request:
     branches: [main, dev]
 
-jobs:
-  build:
+permissions:
+  contents: read
 
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }} (${{ matrix.protobuf }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.11', '3.12', '3.13', '3.14']
+        protobuf: [protobuf]
+        include:
+          - python-version: '3.10'
+            protobuf: protobuf==5.29.6
 
     steps:
-      - uses: actions/checkout@v2
-      - name: Set up Python 3.8
-        uses: actions/setup-python@v1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          python-version: 3.8
-      - name: Install poetry
-        run: pip install poetry
-      - name: Install dependencies
-        run: poetry update
-      
-      
-      
-      
-      
-      
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Build wheel
+        run: python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/wheels" .
+      - name: Install wheel
+        env:
+          PROTOBUF_REQUIREMENT: ${{ matrix.protobuf }}
+        run: python -m pip install "$RUNNER_TEMP"/wheels/*.whl "$PROTOBUF_REQUIREMENT"
+      - name: Test installed SDK
+        working-directory: ${{ runner.temp }}
+        run: python -m unittest discover -s "$GITHUB_WORKSPACE/tests"
