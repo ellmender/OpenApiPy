@@ -8,4 +8,4 @@ Review advisories for the locked environment and the allowed dependency floors b
 
 Set the version in `pyproject.toml` before tagging the tested commit. Build its wheel and sdist and publish them through the Ellmender release tooling.
 
-The GitHub App lacks permission to edit workflows. The inherited quality workflow targets Python 3.8 and needs replacing with wheel tests on supported versions. The inherited GitHub Release triggers use Spotware's publishing setup. Use a plain Git tag for the Ellmender build and release.
+GitHub Actions builds and tests an installed wheel on Python 3.10 through 3.14 and checks the minimum supported protobuf version on Python 3.10. The inherited GitHub Release triggers use Spotware's publishing setup. Use a plain Git tag for the Ellmender build and release.
