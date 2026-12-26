@@ -2,18 +2,18 @@
 
 A Python package for interacting with cTrader Open API.
 
-This package is developed and maintained by Spotware.
+This is an unofficial maintenance fork of [Spotware OpenApiPy](https://github.com/spotware/OpenApiPy).
 
 You can use OpenApiPy on all kinds of Python apps, it uses Twisted to send and receive messages asynchronously.
 
-Github Repository: https://github.com/spotware/OpenApiPy
+Repository: https://github.com/ellmender/OpenApiPy
 
 ### Installation
 
-You can install OpenApiPy from pip:
+Install with Python 3.10 or newer in a fresh environment, or uninstall `ctrader-open-api` first. Both distributions install the `ctrader_open_api` package.
 
 ```
-pip install ctrader-open-api
+pip install ellmender-openapipy
 ```
 
 ### Usage

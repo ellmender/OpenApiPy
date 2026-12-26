@@ -1,11 +1,9 @@
 # OpenApiPy
 
 
-[![PyPI version](https://badge.fury.io/py/ctrader-open-api.svg)](https://badge.fury.io/py/ctrader-open-api)
-![versions](https://img.shields.io/pypi/pyversions/ctrader-open-api.svg)
-[![GitHub license](https://img.shields.io/github/license/spotware/OpenApiPy.svg)](https://github.com/spotware/OpenApiPy/blob/main/LICENSE)
+[![PyPI version](https://img.shields.io/pypi/v/ellmender-openapipy)](https://pypi.org/project/ellmender-openapipy/)
 
-A Python package for interacting with cTrader Open API.
+Unofficial maintenance fork of [Spotware OpenApiPy](https://github.com/spotware/OpenApiPy), a Python SDK for cTrader Open API.
 
 This package uses Twisted and it works asynchronously.
 
@@ -23,10 +21,12 @@ This package uses Twisted and it works asynchronously.
 
 * Makes handling request responses easy by using Twisted deferreds
 
-## Insallation
+## Installation
 
-```
-pip install ctrader-open-api
+Requires Python 3.10 or newer. Use a fresh environment or uninstall `ctrader-open-api` first, since both distributions install the `ctrader_open_api` package.
+
+```sh
+pip install ellmender-openapipy
 ```
 
 # Usage
